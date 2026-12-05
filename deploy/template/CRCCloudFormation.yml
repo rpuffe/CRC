@@ -236,6 +236,7 @@ Resources:
               - Effect: Allow
                 Action:
                   - cloudfront:CreateInvalidation
+                  - cloudfront:GetInvalidation
                 Resource: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/*"
               - Effect: Allow
                 Action:
@@ -243,8 +244,6 @@ Resources:
                   - cloudfront:GetDistributionConfig
                   - cloudfront:UpdateDistribution
                 Resource: "*"
-      ManagedPolicyArns:
-        - arn:aws:iam::aws:policy/AdministratorAccess 
   
   # Codebuild Artifact s3 bucket for site
   CodeBuildArtifactBucket:
