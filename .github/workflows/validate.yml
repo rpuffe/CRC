@@ -12,6 +12,7 @@ on:
       - "package-lock.json"
       - "astro.config.mjs"
       - "scripts/validate.sh"
+      - "scripts/check-copy.sh"
   push:
     branches: [main]
     paths:
@@ -21,6 +22,7 @@ on:
       - "package-lock.json"
       - "astro.config.mjs"
       - "scripts/validate.sh"
+      - "scripts/check-copy.sh"
 
 jobs:
   validate:
@@ -44,6 +46,9 @@ jobs:
           EXPECTED_CONTENT: "Robert"
           SRC_DIR: dist
         run: bash scripts/validate.sh
+
+      - name: Check copy rules
+        run: bash scripts/check-copy.sh
 
       - name: Lint shell scripts
         run: |
