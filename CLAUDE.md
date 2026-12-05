@@ -13,7 +13,7 @@ Robert Puffe's résumé site. Astro 7 + Tailwind 4 + shadcn/ui, rendered to stat
 ## Build and verify
 - `npm ci && npm run build` then `SRC_DIR=dist EXPECTED_CONTENT="Robert Puffe" bash scripts/validate.sh` (same check as CodeBuild and the `validate-site` GitHub workflow).
 - `bash scripts/check-copy.sh` (after a build) fails on em dashes or "built by hand" style claims in the built pages.
-- `npm run dev` serves on http://localhost:4173.
+- `npm run dev` serves on http://localhost:4173. To prove a change, use the `verify` skill (`.claude/skills/verify/`): production build, preview on 4321, page/asset checks and screenshots.
 - `npm run pdf` rebuilds and prints `dist/resume.html` to `public/Robert-Puffe-Resume.pdf` with headless Chrome (macOS path by default, `CHROME=` to override).
 
 ## Deploy (dangerous: pushes go live)
