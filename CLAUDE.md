@@ -1,5 +1,7 @@
 # robertpuffe.com (Cloud Resume Challenge)
 
+Stakes: critical
+
 Robert Puffe's résumé site. Astro 7 + Tailwind 4 + shadcn/ui, rendered to static HTML in `dist/` and served from S3 behind CloudFront.
 
 ## Layout
