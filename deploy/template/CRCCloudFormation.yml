@@ -28,10 +28,10 @@ Resources:
         IndexDocument: index.html
         ErrorDocument: error.html
       PublicAccessBlockConfiguration:
-        BlockPublicAcls: false
-        BlockPublicPolicy: false
-        IgnorePublicAcls: false
-        RestrictPublicBuckets: false
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
       Tags:
       - Key: Name
         Value: crc-bucket
@@ -46,10 +46,9 @@ Resources:
         Statement:
           - Action: s3:GetObject
             Effect: Allow
-            Resource: 
-              -  !Sub "${MyBucket.Arn}/*"
-              -  !GetAtt MyBucket.Arn
-            Principal: "*"
+            Resource: !Sub "${MyBucket.Arn}/*"
+            Principal:
+              CanonicalUser: !GetAtt CloudFrontOriginAccessIdentity.S3CanonicalUserId
 
   # CloudFront distribution for redirecting to s3 bucket
   CloudFrontDistribution:
@@ -84,6 +83,7 @@ Resources:
         ViewerCertificate:
           AcmCertificateArn: !Ref Certificate
           SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
         # Tags:
         #   - Key: Name
         #     Value: crc-cloudfront
@@ -254,10 +254,10 @@ Resources:
       VersioningConfiguration:
         Status: Enabled
       PublicAccessBlockConfiguration:
-        BlockPublicAcls: false
-        BlockPublicPolicy: false
-        IgnorePublicAcls: false
-        RestrictPublicBuckets: false
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
       Tags:
       - Key: Name
         Value: crc-build-artifact
