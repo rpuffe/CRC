@@ -1,8 +1,10 @@
-# css-what 7.0.0 comes in only through astro -> svgo (directly, and via
-# css-select). svgo runs at build time on this site's own SVGs, and none of it
-# ships to visitors, so untrusted selectors never reach css-what.
-# The fix is css-what 8.1.0, but the newest svgo (4.1.0) still pins ^7.0.0.
-# Drop these entries once svgo ships a release on css-what 8.1.0 or later.
+# css-what 7.0.0 and domutils 3.2.2 come in only through astro -> svgo
+# (css-what directly and via css-select, domutils via css-select). svgo runs at
+# build time on this site's own SVGs, and none of it ships to visitors, so
+# untrusted selectors or documents never reach either package.
+# The fixes are css-what 8.1.0 and domutils 4.1.0, but the newest svgo (4.1.0)
+# still needs css-what ^7.0.0 and css-select ^6.0.0, which needs domutils ^3.
+# Drop these entries once svgo ships a release on the fixed versions.
 # They expire on 2027-03-31, when the scan goes red again as a reminder.
 
 [[IgnoredVulns]]
@@ -19,3 +21,33 @@ reason = "Build-time only via svgo (own SVGs); no svgo release with css-what 8.1
 id = "GHSA-9j36-46c5-8qff" # CVE-2026-141399
 ignoreUntil = 2027-03-31
 reason = "Build-time only via svgo (own SVGs); no svgo release with css-what 8.1.0 yet. Stack overflow when serializing nested selectors."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf" # CVE-2026-145165
+ignoreUntil = 2027-03-31
+reason = "Build-time only via svgo (own SVGs); no svgo release with domutils 4.1.0 yet. Slow removeSubsets() on many nodes."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj" # CVE-2026-145166
+ignoreUntil = 2027-03-31
+reason = "Build-time only via svgo (own SVGs); no svgo release with domutils 4.1.0 yet. Stack overflow in findOne() on deeply nested documents."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr" # CVE-2026-145164
+ignoreUntil = 2027-03-31
+reason = "Build-time only via svgo (own SVGs); no svgo release with domutils 4.1.0 yet. Nested feed items multiply work in getFeed()."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762" # CVE-2026-145167
+ignoreUntil = 2027-03-31
+reason = "Build-time only via svgo (own SVGs); no svgo release with domutils 4.1.0 yet. Stack overflow when extracting text from deeply nested documents."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp" # CVE-2026-145158
+ignoreUntil = 2027-03-31
+reason = "Build-time only via svgo (own SVGs); no svgo release with domutils 4.1.0 yet. Slow position comparison of deeply nested nodes."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w" # CVE-2026-145168
+ignoreUntil = 2027-03-31
+reason = "Build-time only via svgo (own SVGs); no svgo release with domutils 4.1.0 yet. Slow find() on deeply nested documents."
